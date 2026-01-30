@@ -1,0 +1,89 @@
+openapi: 3.0.0
+info:
+  title: Bookshelf API V1 - Spy x Family Edition
+  description: API Mocking (In-Memory). Data akan kembali ke default saat server restart.
+  version: 1.0.0
+
+servers:
+  - url: https://organic-space-pancake-jj464xjjrx73qp5q-3000.app.github.dev
+    description: Codespaces Server
+  - url: http://localhost:3000
+    description: Local Server
+
+paths:
+  /books:
+    get:
+      summary: Ambil semua daftar buku
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+    post:
+      summary: Tambah buku baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookInput'
+      responses:
+        '201':
+          description: Created
+
+  /books/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    put:
+      summary: Update buku berdasarkan ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookInput'
+      responses:
+        '200':
+          description: Updated
+        '404':
+          description: Not Found
+    delete:
+      summary: Hapus buku berdasarkan ID
+      responses:
+        '200':
+          description: Deleted
+
+components:
+  schemas:
+    Book:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Spy x Family Vol. 1
+        author:
+          type: string
+          example: Tatsuya Endo
+    BookInput:
+      type: object
+      required:
+        - title
+        - author
+      properties:
+        title:
+          type: string
+          example: Spy x Family Vol. 2
+        author:
+          type: string
+          example: Tatsuya Endo

@@ -1,89 +1,64 @@
 openapi: 3.0.0
 info:
-  title: Bookshelf API V1 - Spy x Family Edition
-  description: API Mocking (In-Memory). Data akan kembali ke default saat server restart.
+  title: Bookshelf API
   version: 1.0.0
 
 servers:
   - url: https://organic-space-pancake-jj464xjjrx73qp5q-3000.app.github.dev
-    description: Codespaces Server
+    description: Codespaces Environment
   - url: http://localhost:3000
-    description: Local Server
+    description: Local Development
 
 paths:
   /books:
     get:
-      summary: Ambil semua daftar buku
+      summary: Ambil semua buku
       responses:
         '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Book'
+          description: OK
     post:
-      summary: Tambah buku baru
+      summary: Tambah buku
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BookInput'
+              type: object
+              properties:
+                title: { type: string }
+                author: { type: string }
       responses:
         '201':
           description: Created
 
-  /books/{id}:
+  /books/{bookId}:
     parameters:
-      - name: id
+      - name: bookId
         in: path
         required: true
         schema:
-          type: integer
+          type: string
+    get:
+      summary: Ambil detail buku berdasarkan ID
+      responses:
+        '200':
+          description: OK
     put:
-      summary: Update buku berdasarkan ID
+      summary: Perbarui data buku
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BookInput'
+              type: object
+              properties:
+                title: { type: string }
+                author: { type: string }
       responses:
         '200':
-          description: Updated
-        '404':
-          description: Not Found
+          description: Berhasil memperbarui buku
     delete:
-      summary: Hapus buku berdasarkan ID
+      summary: Hapus buku
       responses:
         '200':
-          description: Deleted
-
-components:
-  schemas:
-    Book:
-      type: object
-      properties:
-        id:
-          type: integer
-          example: 1
-        title:
-          type: string
-          example: Spy x Family Vol. 1
-        author:
-          type: string
-          example: Tatsuya Endo
-    BookInput:
-      type: object
-      required:
-        - title
-        - author
-      properties:
-        title:
-          type: string
-          example: Spy x Family Vol. 2
-        author:
-          type: string
-          example: Tatsuya Endo
+          description: Buku berhasil dihapus
